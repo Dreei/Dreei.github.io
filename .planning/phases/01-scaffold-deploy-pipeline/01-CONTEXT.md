@@ -15,7 +15,7 @@ A scaffolded Astro 6 project with a GitHub Actions pipeline that deploys to a ve
 
 ### Repo & Live URL
 - **D-01:** Deploy as a GitHub **user site**: repo named `Dreei.github.io` (GitHub username: `Dreei`), live at `https://dreei.github.io/`. No `base` path config needed — site serves from root. This eliminates the base-path 404 pitfall entirely.
-- **D-02:** The old portfolio currently occupies the user-site slot. **Cut over in Phase 1**: the old repo gets renamed/archived, this repo claims `Dreei.github.io`, and the placeholder goes live immediately. The pipeline is verified against the real production URL from day one. The old portfolio goes dark during the build — accepted.
+- **D-02:** [UPDATED 2026-06-13] A GitHub scan confirmed the `Dreei.github.io` user-site slot is **empty and available** — no old portfolio repo exists on the `Dreei` account, no repo has Pages enabled, and `https://dreei.github.io/` returns 404. The original "old portfolio occupies the slot, cut over by renaming/archiving" assumption was **incorrect and is dropped**. Phase 1 simply **creates** the `Dreei.github.io` repo and pushes the skeleton — no rename, no archive, no downtime. The pipeline is still verified against the real production URL from day one.
 - **D-03:** No GitHub remote exists yet — creating the repo and pushing is part of this phase's work.
 
 ### Scaffold Scope
