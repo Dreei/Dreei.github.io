@@ -44,8 +44,12 @@ jobs:
       # withastro/action auto-detects npm from package-lock.json (D-05),
       # builds the static site, and uploads the Pages artifact. It only
       # runs because the astro check gate above already passed.
+      # node-version is pinned to 22 because the action's own internal Node
+      # setup defaults to 20, which Astro 6 rejects (requires >=22.12.0).
       - name: Build with Astro
         uses: withastro/action@v3
+        with:
+          node-version: 22
 
   deploy:
     name: Deploy + smoke test
