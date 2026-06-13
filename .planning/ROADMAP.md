@@ -39,7 +39,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 Plans:
 **Wave 1**
 
-- [ ] 01-01-PLAN.md — Scaffold minimal Astro 6 project, build the dark placeholder page, author the deploy workflow (local-buildable)
+- [x] 01-01-PLAN.md — Scaffold minimal Astro 6 project, build the dark placeholder page, author the deploy workflow (local-buildable)
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
@@ -135,7 +135,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Scaffold & Deploy Pipeline | 0/2 | Not started | - |
+| 1. Scaffold & Deploy Pipeline | 1/2 | In progress | - |
 | 2. Data Layer & Design System | 0/TBD | Not started | - |
 | 3. Animation System | 0/TBD | Not started | - |
 | 4. Core Sections | 0/TBD | Not started | - |
