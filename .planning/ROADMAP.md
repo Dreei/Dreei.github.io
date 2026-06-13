@@ -31,7 +31,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. A push to the main branch triggers the GitHub Actions workflow and deploys to GitHub Pages automatically
   3. The live GitHub Pages URL loads without 404s — HTML, CSS, JS, and any static assets all resolve with the correct base path
   4. `.nojekyll` is present so GitHub Pages does not strip underscore-prefixed Astro output directories
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 01-01-PLAN.md — Scaffold minimal Astro 6 project, build the dark placeholder page, author the deploy workflow (local-buildable)
+- [ ] 01-02-PLAN.md — Cut over user-site repo, rename branch to main, push, and verify the live https://dreei.github.io/ deploy
 
 ### Phase 2: Data Layer & Design System
 **Goal**: Every piece of portfolio content has a typed schema, every visual decision lives in a design token, and UI atoms are ready for section assembly
@@ -108,7 +111,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Scaffold & Deploy Pipeline | 0/TBD | Not started | - |
+| 1. Scaffold & Deploy Pipeline | 0/2 | Not started | - |
 | 2. Data Layer & Design System | 0/TBD | Not started | - |
 | 3. Animation System | 0/TBD | Not started | - |
 | 4. Core Sections | 0/TBD | Not started | - |
