@@ -1,17 +1,170 @@
 ---
-
+const name = 'Andrei';
+const role = 'AI Engineer and Full Stack Developer';
+const links = [
+  { label: 'GitHub', href: 'https://github.com/Dreei' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/arvillanueva1/' },
+  { label: 'Email', href: 'mailto:benzdrei.2619@gmail.com' },
+];
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta
+      name="description"
+      content="Andrei — AI Engineer and Full Stack Developer. Portfolio coming soon."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>Andrei — AI Engineer and Full Stack Developer</title>
+  </head>
+  <body>
+    <main class="stage">
+      <section class="card" aria-label="Andrei — portfolio holding page">
+        <p class="eyebrow">Portfolio in progress</p>
+        <h1 class="name">{name}</h1>
+        <p class="role">{role}</p>
+        <nav class="links" aria-label="Contact links">
+          {
+            links.map((link) => (
+              <a
+                class="link"
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {link.label}
+              </a>
+            ))
+          }
+        </nav>
+      </section>
+    </main>
+
+    <style>
+      :global(:root) {
+        color-scheme: dark;
+      }
+
+      :global(html),
+      :global(body) {
+        margin: 0;
+        padding: 0;
+      }
+
+      :global(body) {
+        min-height: 100vh;
+        min-height: 100svh;
+        background: radial-gradient(
+            1200px 600px at 50% -10%,
+            #15171c 0%,
+            #0b0c0f 55%,
+            #08090b 100%
+          );
+        color: #f4f5f7;
+        font-family:
+          'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+          Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      .stage {
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+        box-sizing: border-box;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 32rem;
+        padding: clamp(2rem, 6vw, 3.5rem);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 1.25rem;
+        background: rgba(255, 255, 255, 0.025);
+        box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.9);
+        text-align: center;
+      }
+
+      .eyebrow {
+        margin: 0 0 1.25rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #8a8f99;
+      }
+
+      .name {
+        margin: 0;
+        font-size: clamp(2.75rem, 9vw, 4.25rem);
+        font-weight: 800;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+        background: linear-gradient(180deg, #ffffff 0%, #c7cbd4 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .role {
+        margin: 0.85rem 0 0;
+        font-size: clamp(1rem, 3.5vw, 1.2rem);
+        font-weight: 500;
+        color: #b9bdc7;
+      }
+
+      .links {
+        margin-top: 2.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: center;
+      }
+
+      .link {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.6rem 1.2rem;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+        color: #eef0f3;
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition:
+          border-color 150ms ease,
+          background-color 150ms ease,
+          transform 150ms ease;
+      }
+
+      .link:hover,
+      .link:focus-visible {
+        border-color: rgba(255, 255, 255, 0.4);
+        background: rgba(255, 255, 255, 0.06);
+        transform: translateY(-1px);
+        outline: none;
+      }
+
+      .link:focus-visible {
+        outline: 2px solid #6ea8fe;
+        outline-offset: 2px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .link {
+          transition: none;
+        }
+        .link:hover,
+        .link:focus-visible {
+          transform: none;
+        }
+      }
+    </style>
+  </body>
 </html>
