@@ -1,0 +1,91 @@
+name: Deploy to GitHub Pages
+
+# Deploy on every push to main, plus a manual trigger for redeploys
+# without a new commit (D-10).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least-privilege token (threat T-01-01): only what Pages OIDC deploy needs.
+# No contents:write, no write-all.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Serialize deploys; never cancel an in-flight production deploy.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build (astro check gate -> build)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # astro check gate (D-11): type/diagnostic errors fail the job here,
+      # BEFORE any artifact is built or uploaded — blocking the deploy.
+      - name: Type-check (astro check)
+        run: npx astro check
+
+      # withastro/action auto-detects npm from package-lock.json (D-05),
+      # builds the static site, and uploads the Pages artifact. It only
+      # runs because the astro check gate above already passed.
+      - name: Build with Astro
+        uses: withastro/action@v3
+
+  deploy:
+    name: Deploy + smoke test
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      # Post-deploy smoke test (D-12): assert the live production URL returns
+      # HTTP 200 and a non-empty body with expected content. Fails the job
+      # otherwise, so a broken/empty deploy is never silently accepted
+      # (threat T-01-06). URL is a hardcoded literal, never event-derived
+      # (threat T-01-02).
+      - name: Smoke test live URL
+        run: |
+          set -euo pipefail
+          URL="https://dreei.github.io/"
+          echo "Waiting for CDN propagation..."
+          sleep 15
+
+          STATUS="$(curl -s -o /dev/null -w "%{http_code}" "$URL")"
+          echo "HTTP status: $STATUS"
+          if [ "$STATUS" != "200" ]; then
+            echo "::error::Smoke test failed — expected HTTP 200, got $STATUS"
+            exit 1
+          fi
+
+          BODY="$(curl -sf "$URL")"
+          if [ -z "$BODY" ]; then
+            echo "::error::Smoke test failed — response body is empty"
+            exit 1
+          fi
+          if ! printf '%s' "$BODY" | grep -q "AI Engineer"; then
+            echo "::error::Smoke test failed — expected content not found in body"
+            exit 1
+          fi
+
+          echo "Smoke test passed: $URL returned 200 with expected content."
